@@ -1,3 +1,16 @@
+# Pending cue icon update
+
+Existing `flag` cues retain their key, artwork and text. Only their picker label
+changes from Finish to Flag. No saved plan or bundled example is rewritten.
+Crown uses `crown`; Chequered flag uses `checkered`. Both are fixed local artwork
+and use the existing row/colour model, with no storage or CSV schema change.
+
+Older releases reject the new keys in CSV imports and complete saved state/JSON,
+including events and personal preset revisions. Retain a pre-update complete JSON
+backup before rollback; do not overwrite the only current backup. Existing plans
+that do not use the new symbols retain their previous compatibility. No automatic
+conversion between plain and chequered flags is performed.
+
 # Upgrade to 0.10.1 (review candidate)
 
 This patch changes static page metadata, introductory copy and crawl/share files.

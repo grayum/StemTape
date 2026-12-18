@@ -179,3 +179,13 @@ dimensions drive preview, print nesting, white outline and cut marks. The 50 mm
 scale stays outside the sheet, unchanged. A fitted sheet may be narrower than
 20 mm; 20 mm remains the configured maximum-width input's minimum, not a content-fit
 floor. Effective dimensions appear above the preview.
+
+## Unreleased cue symbols
+
+The fixed local SVG allowlist adds original StemTape `crown` and `checkered`
+artwork and audited palette interiors. The plain `flag` geometry/key is unchanged;
+only its picker label becomes Flag. Cue text and built-in presets are preserved.
+No schema/key/version change or migration is needed for existing data. Earlier
+releases reject either new symbol throughout complete state validation, including
+preset recovery revisions; their startup/import guards preserve the original.
+See [cue icon review and measured validation](REVIEW-cue-icons.md).

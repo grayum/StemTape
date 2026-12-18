@@ -7,7 +7,7 @@ import {BUILTIN_CUES,FLANDERS_CUES} from './presets.js';
 export const VERSION = 1;
 export const KEY = 'stemtape.v1';
 export const LIMITS = {events: 30, rows: 200, columns: 8, text: 160, footer: 80, bytes: 2_000_000};
-export const SYMBOLS = ['','banana','bottle','bar','gel','smile','mountain','feed','flag','coffee','warning','cobbles','ricecake','can','neutral','litter'];
+export const SYMBOLS = ['','banana','bottle','bar','gel','smile','mountain','feed','flag','coffee','warning','cobbles','ricecake','can','neutral','litter','crown','checkered'];
 export const uid = () => globalThis.crypto.randomUUID();
 export const clone = value => JSON.parse(JSON.stringify(value));
 export function column(label, type='text', width=50) { return {id:uid(), label, type, width, visible:true, align:'auto', bold:false}; }

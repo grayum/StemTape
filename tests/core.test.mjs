@@ -39,6 +39,42 @@ test('every selectable cue symbol has bundled vector geometry',async()=>{
  const {SYMBOLS}=await import('../dist/core.js'),{ICONS}=await import('../dist/icons.js');
  for(const s of SYMBOLS.filter(Boolean)){assert.ok(ICONS[s]?.length,s);for(const [tag,attrs]of ICONS[s]){assert.ok(['path','rect','circle','ellipse','line','polyline','polygon'].includes(tag));for(const key of Object.keys(attrs))assert.ok(!/^on|href|style/i.test(key));}}
 });
+test('crown and chequered flag survive both cue modes, colours, CSV and preset JSON',()=>{
+ for(const symbol of ['crown','checkered'])for(const mode of ['distance','time']){
+  const e=importCSV(mode==='distance'?`distance_km,icon,Cue\n10,${symbol},KOM / QOM`:`time,icon,Cue\n0:45,${symbol},Finish`);
+  const row=e.rows[mode][0];row.iconColour='blue';
+  const s=initialState();s.events=[e];s.active=e.id;s.presets=[{name:'Cue example',event:clone(e)}];
+  const restored=parseState(serializeState(s));
+  assert.deepEqual(restored.events[0],validateEvent(e));
+  assert.deepEqual(restored.presets[0].event,validateEvent(e));
+  const csv=importCSV(exportCSV(e));assert.equal(csv.rows[mode][0].symbol,symbol);
+  assert.equal(csv.rows[mode][0].iconColour,'blue');
+  assert.equal(csv.rows[mode][0].cells[csv.columns[1].id],row.cells[e.columns[1].id]);
+ }
+});
+test('general flag retains its stored identity and user-entered finish or checkpoint text',()=>{
+ for(const text of ['Finish','Checkpoint','KOM','QOM']){
+  const e=importCSV(`distance_km,icon,Cue\n10,flag,${text}`),copy=importCSV(exportCSV(e));
+  assert.deepEqual(validateEvent(e),e);assert.equal(copy.rows.distance[0].symbol,'flag');
+  assert.equal(copy.rows.distance[0].cells[copy.columns[1].id],text);
+ }
+});
+test('new symbols and every colour survive personal preset updates and recovery',async()=>{
+ const {presetChange}=await import('../dist/preset-actions.js');
+ const {ICON_COLOURS}=await import('../dist/icon-colours.js');
+ for(const colour of ICON_COLOURS){
+  let s=initialState();s.active=s.events[0].id;
+  const e=s.events[0];e.rows.distance[0].symbol='crown';e.rows.distance[0].iconColour=colour.id;
+  e.rows.time=[clone(e.rows.distance[0])];e.rows.time[0].symbol='checkered';
+  s=presetChange(s,'new',{name:'Symbols'});const id=s.presets[0].id,original=clone(s.presets[0].event);
+  s.events[0].rows.distance[0].symbol='checkered';s.events[0].rows.time[0].symbol='crown';
+  s=presetChange(s,'update',{id});s=parseState(serializeState(s));
+  assert.deepEqual(s.presets[0].previous.event,original);
+  const updated=clone(s.presets[0].event);s=presetChange(s,'recover',{id});
+  s=parseState(serializeState(s));assert.deepEqual(s.presets[0].event,original);
+  assert.deepEqual(s.presets[0].previous.event,updated);
+ }
+});
 test('position sort is stable and manual ordering survives persistence',async()=>{
  const {sortCuesByPosition,moveCue}=await import('../dist/core.js');const e=createEvent(),rows=e.rows.distance,key=e.columns[0].id;
  rows[0].cells[key]=rows[2].cells[key];const equal=[rows[0].id,rows[2].id];sortCuesByPosition(rows,key);

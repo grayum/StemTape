@@ -1,4 +1,5 @@
 import {cueDisplayRegressions} from './cue-display-browser.mjs';
+import {cueIconRegressions} from './cue-icons-browser.mjs';
 import {v010Regressions} from './v010-browser.mjs';
 import {v090Refinements} from './v090-refinements.mjs';
 // npm install --no-save playwright@1.62.1 && npx playwright install chromium
@@ -27,6 +28,7 @@ context=await browser.newContext({viewport:{width:1440,height:1100},acceptDownlo
 const page=await context.newPage();const errors=[],external=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
 const base=process.env.BASE_URL||'http://127.0.0.1:8080';
+await cueIconRegressions(browser,base);
 page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:'))external.push(r.url());});
 await page.goto(base);await page.evaluate(()=>document.fonts.ready);
 assert.equal(await page.locator('#editor-rows tr').count(),6);
