@@ -1,5 +1,21 @@
 # Validation record
 
+## 2026-12-18 — unreleased Crown / Flag / Chequered flag review
+
+Freshly fetched main: `5eb5fc4e6e4f8bac6537ee55492e7e6c5ce14b89` (0.10.1).
+See [complete cue-icon evidence, changed files and limits](REVIEW-cue-icons.md).
+118 Node tests, syntax/diff checks, full Chromium suites at `/` and `/StemTape/`,
+focused native Firefox, actual Chromium 200% zoom, rollback preservation and
+container smoke pass. Browser PDFs were visually inspected; vector measurement
+of the unchanged 50 mm calibration line is 49.99948 mm. Healthy sbx preview serves
+39 files matching the review worktree. Laptop reachability/manual acceptance and
+physical printing remain unverified; physical printing is non-blocking by owner
+instruction. Production TLS/routing and full secret/image scans were not run.
+No release version/tag, production configuration or external settings changed.
+
+The owner subsequently accepted the cue-icon update and requested a commit.
+That acceptance adds no specific laptop, browser or physical-print test evidence.
+
 ## 2026-11-06 — v0.10.1 manual Firefox review and finalization
 
 **User-reported PASS, Firefox, 2026-11-06:**

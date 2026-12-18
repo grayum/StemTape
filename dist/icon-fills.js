@@ -11,6 +11,8 @@ const INTERIORS={
  gel:[copy('gel',0)],
  smile:[copy('smile',0)],
  mountain:[copy('mountain',0)],
+ crown:[copy('crown',0)],
+ checkered:[copy('checkered',2)], // Coloured light squares; dark checks remain distinct.
  flag:[path('M4 4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528Z')],
  coffee:[path('M4 8h12a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1Z')], // Handle and steam stay open.
  warning:[path(ICONS.warning[0][1].d+'Z')],

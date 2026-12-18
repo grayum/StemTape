@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — cue icons
+
+- Add one neutral Crown for KOM/QOM and a distinct Chequered flag, using fixed
+  local vector artwork with monochrome defaults and existing colour fills.
+- Rename the plain flag picker option from Finish to Flag, preserving its stored
+  key, artwork, existing presets and all user-entered cue text.
+- Keep shared preview/print, icon-only/content fit, imports, presets and history.
+  New crown/checkered keys are not accepted by older releases.
+
 ## 0.10.1 — review candidate (2026-11-06)
 
 - Describe the app in static title/description, production canonical and basic

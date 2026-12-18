@@ -15,8 +15,8 @@ export async function v090Refinements(browser,base){
   await page.goto(base);
   for(const theme of ['light','dark'])for(const palette of ICON_COLOURS){
    const s=clone(initial);s.theme=theme;for(const r of s.events[0].rows.distance)if(palette.value)r.iconColour=palette.id;await seed(s);
-   const artwork=page.locator('#sheet-preview [data-cue-icon]');assert.equal(await artwork.count(),15);
-   for(let i=0;i<15;i++){
+   const artwork=page.locator('#sheet-preview [data-cue-icon]');assert.equal(await artwork.count(),SYMBOLS.length-1);
+   for(let i=0;i<SYMBOLS.length-1;i++){
     const symbol=SYMBOLS[i+1],layers=artwork.nth(i).locator('[data-icon-fill]');assert.equal(await layers.count()>0,Boolean(palette.value&&!STROKE_ONLY_CUES.includes(symbol)),symbol);
     if(palette.value){assert.equal(await artwork.nth(i).getAttribute('color'),palette.value);if(!STROKE_ONLY_CUES.includes(symbol))assert.equal(await artwork.nth(i).locator('[stroke="'+COLOURED_OUTLINE+'"]').count()>0,true);}
    }
@@ -44,6 +44,6 @@ export async function v090Refinements(browser,base){
    const sample=clone(initial),p=sample.events[0];p.rows.distance=p.rows.distance.slice(0,3);Object.assign(p.layout,{width:rotation%180?150:width,length:rotation%180?width:150,rotation,header,font:8,grid:'full',footerEnabled:header});for(const r of p.rows.distance){r.iconColour='orange';r.cells[p.columns[1].id]='Cue';}await seed(sample);await preview();assert.equal(await page.locator('#print').isEnabled(),true);await page.evaluate(()=>window.print=()=>{});await page.locator('#print').click();await page.emulateMedia({media:'print'});await page.pdf({path:`artifacts/v090-padded-${width}-${rotation}-${header}.pdf`,preferCSSPageSize:true,printBackground:true});await page.emulateMedia({media:'screen'});
   }
   for(const width of [1440,390,320])for(const theme of ['light','dark']){await page.setViewportSize({width,height:1100});const s=clone(initial);s.theme=theme;s.events[0].rows.distance[0].iconColour='purple';await seed(s);await edit();await page.locator('#editor-rows .symbol-button').first().click();assert.equal(await page.locator('#dialog').evaluate(n=>n.scrollWidth>n.clientWidth+1),false);await page.screenshot({path:`artifacts/v090-filled-responsive-${width}-${theme}.png`,fullPage:true});await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
-  assert.deepEqual(errors,[]);console.log('PASS: all 15 cue artworks, audited fills/open utensils, monochrome Banana, shared 0.8 mm padding, headers/Note/custom/hidden columns, narrow/wide rotated PDFs, responsive themes/focus');
+  assert.deepEqual(errors,[]);console.log(`PASS: all ${SYMBOLS.length-1} cue artworks, audited fills/open utensils, monochrome Banana, shared 0.8 mm padding, headers/Note/custom/hidden columns, narrow/wide rotated PDFs, responsive themes/focus`);
  }finally{await context.close();}
 }

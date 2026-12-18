@@ -450,3 +450,23 @@ preview container was left unchanged, its port mapping was inspected again,
 and all 28 served assets matched the release worktree. Existing application/
 Chromium evidence remains separate; no new laptop or physical-print pass is
 claimed for this documentation-only change.
+
+## Unreleased cue-icon review preview (2026-12-18)
+
+Branch `chore/cue-icons` is based on freshly fetched main
+`5eb5fc4e6e4f8bac6537ee55492e7e6c5ce14b89` (version remains 0.10.1).
+Image `stemtape:cue-icons-review` was built from that review worktree using the
+existing pinned base. No preview was running on inspection; the stopped
+`stemtape-review-http` and other historical containers/images were retained.
+`stemtape-cue-icons-preview` reuses the inspected read-only development HTTP
+configuration and `0.0.0.0:8080` → container `8080`. Nginx syntax, container health,
+smoke checks and all 39 served file comparisons pass. Focused native Firefox,
+Chromium and actual 200% Chromium zoom pass against the Docker root preview;
+full browser checks also pass at root and `/StemTape/` hosting paths.
+
+Established laptop forwarding remains `127.0.0.1:18080` → sandbox `8080`, URL
+**http://127.0.0.1:18080/**. No host-side command or forwarding change was made.
+The owner subsequently accepted the cue-icon update and requested a commit;
+fresh laptop reachability remains unverified separately from internal checks.
+See [cue-icon validation and remaining checks](REVIEW-cue-icons.md).
+This remains unreleased review work, with no production deployment or version change.
